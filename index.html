@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Hitung || Kelompok 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #3498db;
+            color: #fff;
+            text-align: center;
+            padding: 28px 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 5px;
+            margin: 0;
+            border: none;
+            padding: 0;
+            width: auto;
+            text-align: center;
+        }
+
+        header p {
+            font-size: 1rem;
+            margin-top: 6px;
+            opacity: 0.85;
+            background: none;
+            padding: 0;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .container {
+            display: grid;
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            margin: 20px 0;
+        }
+
+        .container>h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .input-row {
+            display: grid;
+            gap: 12px;
+        }
+
+        .input-row input[type="number"] {
+            flex: 1;
+            padding: 12px 14px;
+            font-size: 1rem;
+            border: 2px solid #dce1e8;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #fafbfc;
+        }
+
+        .input-row input[type="number"]:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+        }
+
+        .input-row input[type="button"] {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+            background-color: #3498db;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .input-row input[type="button"]:hover {
+            opacity: 0.9;
+        }
+
+        .input-row input[type="button"]:active {
+            transform: scale(0.97);
+        }
+
+
+        .output {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .output div {
+            margin: 0;
+            font-size: 1.1rem;
+            background-color: #f0f7fc;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+
+        footer {
+            background-color: #3498db;
+            color: #fff;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        footer p {
+            background: none;
+            color: #fff;
+            font-size: 0.95rem;
+            padding: 0;
+            margin: 0;
+        }
+
+
+        @media (max-width: 500px) {
+            .input-row {
+                flex-direction: column;
+            }
+
+            .input-row input[type="button"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>RuangHitung Kelompok 1</h1>
+        <p>Kalkulator Bangun Datar</p>
+    </header>
+
+    <div class="main">
+        <div class="container">
+            <h1>Luas Persegi Panjang</h1>
+            <div class="input-group">
+                <div class="input-row">
+                    <input type="number" id="panjang1" placeholder="Nilai Panjang">
+                    <input type="number" id="lebar1" placeholder="Nilai Lebar">
+                    <input type="button" id="tombolHitungLuas" value="Hitung">
+                </div>
+            </div>
+
+            <div class="output">
+                <div id="outputRumusLuas"></div>
+                <div id="outputSubstitusiLuas"></div>
+                <div id="outputHasilLuas"></div>
+            </div>
+        </div>
+
+        <div class="container">
+            <h1>Keliling Persegi Panjang</h1>
+            <div class="input-group">
+                <div class="input-row">
+                    <input type="number" id="panjang2" placeholder="Nilai Panjang">
+                    <input type="number" id="lebar2" placeholder="Nilai Lebar">
+                    <input type="button" id="tombolHitungKel" value="Hitung">
+                </div>
+            </div>
+
+            <div class="output">
+                <div id="outputRumusKel"></div>
+                <div id="outputSubstitusiKel"></div>
+                <div id="outputHasilKel"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 RuangHitung — Kelompok 1.</p>
+        <p>Anggota : Alfi - Salsa A - Naufal - Rizky.</p>
+    </footer>
+
+    <script>
+        let tombolHitungLuas = document.getElementById("tombolHitungLuas");
+        tombolHitungLuas.addEventListener("click", function () {
+
+            let panjang1 = document.getElementById("panjang1").value;
+            let lebar1 = document.getElementById("lebar1").value;
+
+            let outputRumusLuas = document.getElementById("outputRumusLuas");
+            let outputSubstitusiLuas = document.getElementById("outputSubstitusiLuas");
+            let outputHasilLuas = document.getElementById("outputHasilLuas");
+
+            outputRumusLuas.innerHTML = "Rumus Luas : P x L";
+            outputSubstitusiLuas.innerHTML = "Substitusi : " + panjang1 + " x " + lebar1;
+            outputHasilLuas.innerHTML = "Hasilnya : " + panjang1 * lebar1;
+        });
+
+        let tombolHitungKel = document.getElementById("tombolHitungKel");
+        tombolHitungKel.addEventListener("click", function () {
+
+            let panjang2 = parseFloat(document.getElementById("panjang2").value);
+            let lebar2 = parseFloat(document.getElementById("lebar2").value);
+
+            let outputRumusKel = document.getElementById("outputRumusKel");
+            let outputSubstitusiKel = document.getElementById("outputSubstitusiKel");
+            let outputHasilKel = document.getElementById("outputHasilKel");
+
+            outputRumusKel.innerHTML = "Rumus Keliling : 2 ( P + L )";
+            outputSubstitusiKel.innerHTML = "Substitusi : 2( " + panjang2 + " + " + lebar2 + " )";
+            outputHasilKel.innerHTML = "Hasilnya : " + 2 * (panjang2 + lebar2);
+        });
+    </script>
+</body>
+
+</html>
